@@ -12,9 +12,12 @@ public class MoviesController : Controller
 {
     private readonly MoviesAnaClosContext _context;
 
-    public MoviesController(MoviesAnaClosContext context)
+    private readonly ILogger<MoviesController> _logger;
+
+    public MoviesController(MoviesAnaClosContext context, ILogger<MoviesController> logger)
     {
         _context = context;
+        _logger = logger;
     }
 
     private IQueryable<Movie> GetFilteredMovies(string searchString, string movieGenre)
@@ -61,16 +64,17 @@ public class MoviesController : Controller
 
             return File(byteArray, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "movies.xlsx");
         }
-        catch (Exception )
+        catch (InvalidOperationException ex)
         {
+            _logger.LogError(ex, "The movies could not be exported to Excel.");
             return Problem("The movies could not be exported to Excel.");
         }
+
     }
 
     public async Task<IActionResult> Index(string searchString, string movieGenre)
     {
         var movies = GetFilteredMovies(searchString,movieGenre);
-        await movies.ToListAsync();
 
         IQueryable<string> genreQuery = from m in _context.Movie
                                         orderby m.Genre
