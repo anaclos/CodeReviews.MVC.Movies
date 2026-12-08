@@ -15,12 +15,13 @@ builder.Services.AddDbContext<MoviesAnaClosContext>(options =>
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    var services = scope.ServiceProvider;
+using var scope = app.Services.CreateScope();
+var services = scope.ServiceProvider;
 
-    SeedData.Initialize(services);
-}
+var context = services.GetRequiredService<MoviesAnaClosContext>();
+context.Database.Migrate();
+
+SeedData.Initialize(services);
 
 if (!app.Environment.IsDevelopment())
 {
