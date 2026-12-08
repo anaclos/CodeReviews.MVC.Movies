@@ -16,8 +16,7 @@ Web application to manage a movie collection, built with ASP.NET Core MVC as a p
 Tested on Windows with Visual Studio and LocalDB.
 
 1. Clone the repository and open the solution in Visual Studio.
-2. Open *Tools > NuGet Package Manager > Package Manager Console* and run `Update-Database`. This creates the database.
-3. Run the application. The browser opens and, if the database is empty, sample movies are loaded.
+2. Run the application. The database is created automatically and, if it is empty, sample movies are loaded. The browser opens.
 
 There is no need to modify the connection string in `appsettings.json`.
 
